@@ -23,7 +23,7 @@ Usage: bash remote.sh <command> [args...]
 Commands:
   status                  Print uptime, battery %, and free disk space on /
   processes <term>        List running processes matching <term> (case-insensitive)
-  run <script> [args...]  Run <script> from ./remote-scripts/
+  run <script> [args...]  Run <script> by filename from ./remote-scripts/
   read-file <path>        Print the contents of <path>
   list [dir]              List contents of <dir> (defaults to $HOME)
   kill <name>             Kill processes matching <name>
@@ -72,10 +72,9 @@ cmd_run() {
     return 1
   fi
   shift
-  if [[ "$script" == */* || "$script" == ..* ]]; then
-    echo "Error: script name must be a bare filename (no '/' or '..') — place scripts directly in remote-scripts/." >&2
-    return 1
-  fi
+  # Strip any path component so the argument can't escape remote-scripts/
+  # (e.g. "../evil.sh" or "sub/dir/x.sh" both collapse to a bare filename).
+  script="${script##*/}"
   local target="$REMOTE_SCRIPTS_DIR/$script"
   if [[ -f "$target" ]]; then
     bash "$target" "$@"

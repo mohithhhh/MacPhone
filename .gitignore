@@ -217,4 +217,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Ignore local keys/secrets if any
+# mac-iphone-remote: local key material / secrets / logs — never commit these
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.ppk
+authorized_keys
+*.log
+.DS_Store

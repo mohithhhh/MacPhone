@@ -58,10 +58,10 @@ Notes:
 - **Actions:**
   1. **Ask for Input** — Input Type: Text, Prompt: "Search term"
   2. **Run Script Over SSH** (template settings)
-- **Command:** `bash ~/remote.sh processes ` then insert the **Provided
-  Input** variable from step 1 right after it (Command field ends up
-  showing `bash ~/remote.sh processes [Provided Input]` with the bracketed
-  part as a variable chip, not literal text).
+- **Command:** `bash ~/remote.sh processes [Provided Input]` — type
+  `bash ~/remote.sh processes ` then tap to insert the **Provided Input**
+  variable from step 1 right after it; `[Provided Input]` is a variable
+  chip in the field, not literal text.
 - **Description:** Lists running processes whose name matches the search
   term, case-insensitive.
 - **Notes:** Prompts for text input to fill in `<term>` each run.
@@ -75,8 +75,9 @@ Notes:
      sure "Cancel" is enabled (tapping Cancel stops the Shortcut here,
      before anything runs)
   3. **Run Script Over SSH** (template settings)
-- **Command:** `bash ~/remote.sh kill ` then insert the **Provided Input**
-  variable right after it.
+- **Command:** `bash ~/remote.sh kill [Provided Input]` — type
+  `bash ~/remote.sh kill ` then insert the **Provided Input** variable
+  right after it.
 - **Description:** Kills any process matching the given name.
 - **Notes:** Destructive — the Show Alert confirmation step is required
   before the SSH action, since a kill can't be undone.
@@ -86,8 +87,9 @@ Notes:
 - **Actions:**
   1. **Ask for Input** — Input Type: Text, Prompt: "File path to read"
   2. **Run Script Over SSH** (template settings)
-- **Command:** `bash ~/remote.sh read-file ` then insert the **Provided
-  Input** variable right after it.
+- **Command:** `bash ~/remote.sh read-file [Provided Input]` — type
+  `bash ~/remote.sh read-file ` then insert the **Provided Input** variable
+  right after it.
 - **Description:** Prints the contents of the given file.
 - **Notes:** Prompts for text input to fill in `<path>` each run. Use an
   absolute path (e.g. `/Users/yourname/Desktop/notes.txt`).
@@ -98,8 +100,9 @@ Notes:
   1. **Ask for Input** — Input Type: Text, Prompt: "Directory to list
      (leave blank for home folder)", no default value set
   2. **Run Script Over SSH** (template settings)
-- **Command:** `bash ~/remote.sh list ` then insert the **Provided Input**
-  variable right after it.
+- **Command:** `bash ~/remote.sh list [Provided Input]` — type
+  `bash ~/remote.sh list ` then insert the **Provided Input** variable
+  right after it.
 - **Description:** Lists the contents of the given directory in long
   form.
 - **Notes:** Leaving the prompt blank sends an empty argument, which
@@ -112,8 +115,9 @@ Notes:
   1. **Ask for Input** — Input Type: Text, Prompt: "Script name (from
      mac/remote-scripts/)"
   2. **Run Script Over SSH** (template settings)
-- **Command:** `bash ~/remote.sh run ` then insert the **Provided Input**
-  variable right after it.
+- **Command:** `bash ~/remote.sh run [Provided Input]` — type
+  `bash ~/remote.sh run ` then insert the **Provided Input** variable
+  right after it.
 - **Description:** Runs a script that already exists in
   `mac/remote-scripts/` on the Mac.
 - **Notes:** Prompts for text input to fill in `<script>` each run. Enter
