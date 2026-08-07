@@ -1,4 +1,4 @@
-# MacPhone
+# MacPhone - Currently in development
 
 A tool to use your mac through your Iphone
 
