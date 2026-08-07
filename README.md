@@ -15,6 +15,28 @@ iPhone side is built entirely with the built-in Shortcuts app (no
 third-party app to install); the Mac side is a single dependency-free
 bash script.
 
+## Typical workflow
+
+Once everything's set up, using it day-to-day looks like this:
+
+1. **Tap a Shortcut icon** on your iPhone's Home Screen (or say its Siri
+   phrase) — e.g. "Mac Status" or "Find Process".
+2. If the Shortcut needs input (a search term, a file path, a script
+   name), it **asks for it** first.
+3. The Shortcut's **"Run Script Over SSH" action connects over
+   Tailscale** to the Mac and runs the command through `mac/remote.sh`.
+4. `remote.sh` **dispatches to the matching command handler** on the
+   Mac (status, processes, run, read-file, list, kill, or wake-screen).
+5. The command's **output is sent back over the same SSH connection**
+   and shown on the iPhone via the "Show Result" step.
+
+```
+iPhone Shortcut  →  SSH over Tailscale  →  mac/remote.sh <command>  →  result shown on iPhone
+```
+
+No polling, no background service — each run is a single SSH
+connection that opens, executes one command, and closes.
+
 ## Prerequisites
 
 - A Mac and an iPhone, both signed into the same Tailscale account.
