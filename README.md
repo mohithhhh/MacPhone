@@ -13,7 +13,10 @@ Home Screen icon or Siri phrase. It works over SSH, tunneled through
 Tailscale so it works from anywhere, not just your home Wi-Fi. The
 iPhone side is built entirely with the built-in Shortcuts app (no
 third-party app to install); the Mac side is a single dependency-free
-bash script.
+bash script. For full remote-desktop control instead of one-off
+commands, there's also an optional screen-sharing path (macOS Screen
+Sharing + a VNC client like RealVNC Viewer) over the same Tailscale
+connection.
 
 ## Typical workflow
 
@@ -65,6 +68,11 @@ Once that's done, see
 full list of what `mac/remote.sh` can do, and drop your own scripts in
 `mac/remote-scripts/` (see its
 [README](mac/remote-scripts/README.md)) to extend it further.
+
+Optional: instead of (or alongside) the command router, you can enable
+macOS Screen Sharing on the Mac and connect from the iPhone with a VNC
+client such as RealVNC Viewer over Tailscale for full remote-desktop
+access.
 
 ## Project layout
 
