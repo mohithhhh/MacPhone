@@ -50,7 +50,7 @@ connection that opens, executes one command, and closes.
 
 ## Quick start
 
-Work through these in order — each one builds on the last:
+Work through these in order:
 
 1. **[docs/tailscale-setup.md](docs/tailscale-setup.md)** — install
    Tailscale on both devices and find your Mac's Tailscale
